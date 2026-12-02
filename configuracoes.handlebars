@@ -1,0 +1,135 @@
+<style>
+.wrap{padding:22px 26px;max-width:1100px;margin:0 auto}
+.card{background:white;border-radius:14px;padding:22px 24px;box-shadow:0 4px 20px rgba(15,47,87,0.06);border:1px solid #e2e8f0;margin-bottom:16px}
+.card h2{font-size:12px;color:#0f2f57;font-weight:800;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.6px;border-bottom:1px solid #e2e8f0;padding-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:11px;font-weight:700;color:#334155;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.input{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;outline:none;background:white}
+.input:focus{border-color:#123a66;box-shadow:0 0 0 3px rgba(18,58,102,0.08)}
+.switch{position:relative;display:inline-block;width:46px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#cbd5e1;transition:.3s;border-radius:20px}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:4px;bottom:4px;background:white;transition:.3s;border-radius:50%}
+input:checked + .slider{background:#123a66}
+input:checked + .slider:before{transform:translateX(20px)}
+.theme-opt{flex:1;padding:16px;border:1.5px solid #cbd5e1;border-radius:10px;cursor:pointer;text-align:center;transition:0.2s;background:white}
+.theme-opt.active{border-color:#123a66;background:#eff6ff;box-shadow:0 0 0 3px rgba(18,58,102,0.08)}
+.color{width:36px;height:36px;border-radius:8px;border:2px solid white;box-shadow:0 0 0 1.5px #cbd5e1;cursor:pointer;display:inline-block;margin-right:8px;transition:0.2s}
+.color.active{box-shadow:0 0 0 2.5px #123a66;transform:scale(1.05)}
+.btn{padding:10px 20px;border-radius:8px;font-weight:700;font-size:11px;cursor:pointer;text-transform:uppercase;letter-spacing:0.4px}
+.btn-save{background:#123a66;color:white;border:1.5px solid #123a66}
+.btn-cancel{background:white;color:#334155;border:1.5px solid #cbd5e1}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.row:last-child{border:none}
+</style>
+
+<div class="wrap">
+<div style="margin-bottom:18px">
+  <h1 style="font-size:22px;color:#0f2f57;font-weight:800">Configuracoes do Sistema</h1>
+  <p style="font-size:12px;color:#64748b;margin-top:4px">Personalize a aparencia e o comportamento do sistema conforme a necessidade institucional</p>
+</div>
+
+<!-- APARENCIA -->
+<div class="card">
+<h2>Aparencia e Tema</h2>
+<div class="grid2">
+  <div>
+    <label>Tema do sistema</label>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <div class="theme-opt active" id="opt-claro" onclick="setTheme('claro')"><div style="font-size:12px;font-weight:800">CLARO</div><div style="font-size:10px;color:#64748b;margin-top:4px">Tema padrao<br>Recomendado para uso diurno</div></div>
+      <div class="theme-opt" id="opt-escuro" onclick="setTheme('escuro')"><div style="font-size:12px;font-weight:800">ESCURO</div><div style="font-size:10px;color:#64748b;margin-top:4px">Reduz fadiga visual<br>Ideal para baixa luz</div></div>
+      <div class="theme-opt" id="opt-auto" onclick="setTheme('auto')"><div style="font-size:12px;font-weight:800">AUTOMATICO</div><div style="font-size:10px;color:#64748b;margin-top:4px">Acompanha o sistema<br>operacional</div></div>
+    </div>
+  </div>
+  <div>
+    <label>Cor principal do sistema</label>
+    <div style="margin-top:12px">
+      <div class="color active" style="background:#123a66" onclick="setColor(this,'#123a66')" title="Azul Institucional"></div>
+      <div class="color" style="background:#0e7490" onclick="setColor(this,'#0e7490')" title="Azul Petroleo"></div>
+      <div class="color" style="background:#15803d" onclick="setColor(this,'#15803d')" title="Verde Institucional"></div>
+      <div class="color" style="background:#4338ca" onclick="setColor(this,'#4338ca')" title="Indigo"></div>
+      <div class="color" style="background:#7c2d12" onclick="setColor(this,'#7c2d12')" title="Terracota"></div>
+      <div class="color" style="background:#1e293b" onclick="setColor(this,'#1e293b')" title="Grafite"></div>
+    </div>
+    <label style="margin-top:18px">Densidade de informacao</label>
+    <select class="input" id="densidade" onchange="setDensidade(this.value)"><option value="confortavel" selected>Confortavel - Padrao</option><option value="compacto">Compacto - Mais conteudo</option><option value="espacoso">Espacoso - Leitura facilitada</option></select>
+  </div>
+</div>
+</div>
+
+<!-- INSTITUICAO -->
+<div class="card">
+<h2>Dados Institucionais</h2>
+<div class="grid2">
+  <div><label>Nome da instituicao</label><input class="input" id="nomeInst" value="Instituto Federal de Educacao, Ciencia e Tecnologia"></div>
+  <div><label>Sigla / Abreviacao</label><input class="input" id="sigla" value="IF"></div>
+  <div><label>Email de contato pedagogico</label><input class="input" value="pedagogia@if.edu.br"></div>
+  <div><label>Ano letivo vigente</label><select class="input"><option>2024</option><option>2025</option><option selected>2026</option></select></div>
+</div>
+</div>
+
+<!-- NOTIFICACOES -->
+<div class="card">
+<h2>Notificacoes e Preferencias</h2>
+<div style="display:flex;flex-direction:column">
+  <div class="row"><div><div style="font-size:13px;font-weight:600;color:#0f172a">Notificacoes por email</div><div style="font-size:11px;color:#64748b">Receber alertas de novas ocorrencias registradas</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="row"><div><div style="font-size:13px;font-weight:600;color:#0f172a">Alerta para ocorrencia grave</div><div style="font-size:11px;color:#64748b">Notificacao sonora e visual para casos de grau grave</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="row"><div><div style="font-size:13px;font-weight:600;color:#0f172a">Confirmacao ao excluir</div><div style="font-size:11px;color:#64748b">Exibir mensagem de confirmacao antes de excluir registros</div></div><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+  <div class="row"><div><div style="font-size:13px;font-weight:600;color:#0f172a">Modo apresentacao</div><div style="font-size:11px;color:#64748b">Oculta dados sensiveis durante projecao em sala</div></div><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+</div>
+
+<!-- SEGURANCA -->
+<div class="card">
+<h2>Seguranca e Dados</h2>
+<div class="grid2">
+  <div><label>Tempo de sessao</label><select class="input"><option>30 minutos</option><option selected>60 minutos</option><option>120 minutos</option></select></div>
+  <div><label>Backup automatico</label><select class="input"><option selected>Diario</option><option>Semanal</option><option>Desativado</option></select></div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+  <button class="btn btn-cancel" onclick="resetar()">Restaurar Padrao</button>
+  <button class="btn btn-save" onclick="salvar()">Salvar Configuracoes</button>
+</div>
+
+<div id="toast" style="position:fixed;bottom:20px;right:20px;background:#123a66;color:white;padding:12px 20px;border-radius:8px;font-size:11px;font-weight:700;display:none;box-shadow:0 8px 20px rgba(0,0,0,0.25);letter-spacing:0.3px;text-transform:uppercase">Configuracoes salvas com sucesso</div>
+</div>
+
+<script>
+function setTheme(t){
+  document.querySelectorAll('.theme-opt').forEach(o=>o.classList.remove('active'));
+  document.getElementById('opt-'+t).classList.add('active');
+  localStorage.setItem('tema', t);
+  aplicarTema();
+  toast('Tema alterado: '+t.toUpperCase());
+}
+function aplicarTema(){
+  let tema = localStorage.getItem('tema')||'claro';
+  if(tema==='auto'){ tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'; }
+  if(tema==='escuro'){
+    document.body.style.background='#0f172a';
+    document.body.style.color='#e2e8f0';
+    document.querySelectorAll('.card').forEach(c=>{c.style.background='#1e293b'; c.style.borderColor='#334155';});
+    document.querySelectorAll('.input').forEach(i=>{i.style.background='#0f172a'; i.style.borderColor='#334155'; i.style.color='white'});
+  } else {
+    document.body.style.background=''; document.body.style.color='';
+    document.querySelectorAll('.card').forEach(c=>{c.style.background='white'; c.style.borderColor='#e2e8f0';});
+    document.querySelectorAll('.input').forEach(i=>{i.style.background='white'; i.style.borderColor='#cbd5e1'; i.style.color='';});
+  }
+}
+function setColor(el,cor){
+  document.querySelectorAll('.color').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  localStorage.setItem('cor', cor);
+  const s=document.createElement('style');
+  s.innerHTML=`.sidebar{background:${cor}!important} .btn-save{background:${cor}!important;border-color:${cor}!important} .slider{background:${cor}!important}`;
+  document.head.appendChild(s);
+  toast('Cor principal alterada');
+}
+function setDensidade(v){ localStorage.setItem('densidade', v); toast('Densidade: '+v); }
+function salvar(){ localStorage.setItem('instNome', document.getElementById('nomeInst').value); toast('Configuracoes salvas com sucesso'); }
+function resetar(){ localStorage.clear(); location.reload(); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+aplicarTema();
+</script>

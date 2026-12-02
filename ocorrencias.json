@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1788292337832,
+    "aluno": "Yuri Arthur Alves Da Silva",
+    "matricula": "123456",
+    "curso": "Análise e Desenvolvimento de Sistemas",
+    "turma": "2º Ano B",
+    "tipo": "Comportamental",
+    "data": "2026-09-01",
+    "grau": "Média",
+    "descricao": "O aluno mexeu no celular na sala de aula",
+    "encaminhar": "Coordenação",
+    "status": "Pendente"
+  },
+  {
+    "id": 1790117892272,
+    "aluno": "renata",
+    "matricula": "11561561",
+    "curso": "Química",
+    "turma": "2º Ano A",
+    "tipo": "Comportamental",
+    "data": "1252-12-12",
+    "grau": "Grave",
+    "descricao": "chata",
+    "encaminhar": "Direção",
+    "status": "Pendente"
+  },
+  {
+    "id": 1790118008854,
+    "aluno": "fernanda",
+    "matricula": "11561561",
+    "curso": "Informática",
+    "turma": "3º Ano B",
+    "tipo": "Acadêmica",
+    "data": "165156-12-05",
+    "grau": "Média",
+    "descricao": "chata",
+    "encaminhar": "Coordenação",
+    "status": "Pendente"
+  }
+]

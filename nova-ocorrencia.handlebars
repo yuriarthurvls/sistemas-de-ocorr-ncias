@@ -1,0 +1,109 @@
+<style>
+  .pill input{display:none}
+  .pill span{border:1px solid #d9dee8;border-radius:20px;padding:6px 14px;font-size:11px;background:white;cursor:pointer;display:inline-block;transition:.15s}
+  .pill input:checked + span{background:#1a365d;color:white;border-color:#1a365d;font-weight:700}
+  .pill.grau input:checked + span.media{background:#e67e00;color:white;border-color:#e67e00}
+  .card-ocorr{ background:white;border-radius:12px;padding:20px 22px;border:1px solid #e6eaf0;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-bottom:16px }
+  .titulo-card{font-size:9px;font-weight:800;color:#1e3a5f;letter-spacing:.8px;border-bottom:1px solid #eef2f7;padding-bottom:10px;margin-bottom:14px}
+  .label-mini{font-size:8px;font-weight:700;color:#475569;display:block;margin-bottom:5px;letter-spacing:.3px}
+  .input-padrao{width:100%;border:1px solid #d9dee8;border-radius:8px;padding:9px 12px;font-size:12px}
+</style>
+
+<div style="padding:6px 24px 30px 24px">
+  <h5 style="font-weight:800;color:#1e3a5f;margin-bottom:2px">Nova Ocorrência</h5>
+  <p style="font-size:11px;color:#64748b;margin-bottom:18px">Registre uma nova ocorrência disciplinar ou acadêmica</p>
+
+<form action="/nova-ocorrencia" method="POST">
+
+  <div class="card-ocorr">
+    <div class="titulo-card">IDENTIFICAÇÃO DO ALUNO</div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="label-mini">ALUNO * (PODE DIGITAR)</label>
+        <input type="text" name="aluno" placeholder="Digite o nome do aluno" required class="input-padrao">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="label-mini">MATRÍCULA</label>
+        <input type="text" name="matricula" placeholder="Digite a matrícula" class="input-padrao">
+      </div>
+      <div class="col-md-6">
+        <label class="label-mini">CURSO</label>
+        <select name="curso" class="input-padrao" style="background:white">
+          <option value="" selected disabled>Selecione o curso</option>
+          <option>Análise e Desenvolvimento de Sistemas</option>
+          <option>Informática</option>
+          <option>Química</option>
+          <option>Edificações</option>
+          <option>Eletrotécnica</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="label-mini">SÉRIE / TURMA - A E B</label>
+        <select name="turma" class="input-padrao" style="background:white">
+          <option value="" selected disabled>Selecione a turma</option>
+          <option>1º Ano A</option>
+          <option>1º Ano B</option>
+          <option>2º Ano A</option>
+          <option>2º Ano B</option>
+          <option>3º Ano A</option>
+          <option>3º Ano B</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-ocorr">
+    <div class="titulo-card">DETALHES DA OCORRÊNCIA</div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="label-mini">TIPO DE OCORRÊNCIA</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <label class="pill"><input type="radio" name="tipo" value="Disciplinar" checked><span>Disciplinar</span></label>
+          <label class="pill"><input type="radio" name="tipo" value="Acadêmica"><span>Acadêmica</span></label>
+          <label class="pill"><input type="radio" name="tipo" value="Comportamental"><span>Comportamental</span></label>
+          <label class="pill"><input type="radio" name="tipo" value="Frequência"><span>Frequência</span></label>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="label-mini">DATA DA OCORRÊNCIA</label>
+        <input type="date" name="data" class="input-padrao">
+      </div>
+      <div class="col-md-6">
+        <label class="label-mini">GRAU</label>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <label class="pill grau"><input type="radio" name="grau" value="Leve"><span>Leve</span></label>
+          <label class="pill grau"><input type="radio" name="grau" value="Média"><span class="media">Média</span></label>
+          <label class="pill grau"><input type="radio" name="grau" value="Grave"><span>Grave</span></label>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="label-mini">DESCRIÇÃO DETALHADA</label>
+        <textarea name="descricao" rows="3" placeholder="Descreva a ocorrência..." class="input-padrao" style="resize:none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-ocorr">
+    <div style="font-size:9px;font-weight:800;color:#1e3a5f;letter-spacing:.8px;margin-bottom:14px">ANEXOS E ENCAMINHAMENTO</div>
+    <div class="row">
+      <div class="col-md-5">
+        <label class="label-mini">ANEXOS (PDF, JPG, PNG)</label>
+        <label style="width:100%;border:2px dashed #d6dce5;border-radius:10px;padding:18px;text-align:center;display:block;cursor:pointer;background:#fbfdff">
+          <input type="file" name="anexo" hidden>
+          <div style="font-size:12px;color:#1e3a5f;font-weight:700">Clique para selecionar <span style="font-weight:400">ou arraste arquivos aqui</span></div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:4px">Até 10MB</div>
+        </label>
+      </div>
+      <div class="col-md-7">
+        <label class="label-mini">ENCAMINHAR PARA</label>
+        <select name="encaminhar_para" class="input-padrao" style="background:white"><option selected>Coordenação</option><option>Direção</option><option>Orientação</option></select>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:26px">
+          <a href="/dashboard" style="border:1px solid #d9dee8;background:white;border-radius:8px;padding:9px 18px;font-size:11px;font-weight:700;color:#475569;text-decoration:none">CANCELAR</a>
+          <button type="submit" style="background:#1a365d;color:white;border:none;border-radius:8px;padding:9px 18px;font-size:11px;font-weight:700">REGISTRAR OCORRÊNCIA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</form>
+</div>

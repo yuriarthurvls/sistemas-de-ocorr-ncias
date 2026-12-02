@@ -1,0 +1,42 @@
+<style>
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi .box{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+.kpi .box small{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase}
+.kpi .box b{font-size:22px;display:block;margin-top:6px;color:#122f57}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+.panel h3{font-size:11px;font-weight:800;color:#122f57;text-transform:uppercase;margin-bottom:12px}
+</style>
+
+<h1 style="font-size:20px;font-weight:800;color:#122f57">Dashboard</h1>
+<p style="font-size:11px;color:#64748b;margin:4px 0 14px">Visão geral das ocorrências registradas</p>
+
+<div class="kpi">
+  <div class="box"><small>Total de Ocorrências</small><b>{{total}}</b></div>
+  <div class="box"><small>Pendentes</small><b style="color:#d97706">{{pendentes}}</b></div>
+  <div class="box"><small>Resolvidas</small><b style="color:#15803d">{{resolvidas}}</b></div>
+  <div class="box"><small>Alunos Envolvidos</small><b>{{total}}</b></div>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h3>Últimas Ocorrências</h3>
+    {{#if recentes.length}}
+      {{#each recentes}}
+        <p style="font-size:12px;padding:8px 0;border-bottom:1px solid #f1f5f9">{{aluno}} - {{turma}} - {{descricao}}</p>
+      {{/each}}
+    {{else}}
+      <p style="font-size:12px;color:#94a3b8">Nenhuma ocorrência ainda</p>
+    {{/if}}
+  </div>
+  <div class="panel">
+    <h3>Por Curso</h3>
+    {{#if ocorrencias.length}}
+      {{#each ocorrencias}}
+        <p style="font-size:12px;margin-top:6px">{{curso}} - {{tipo}}</p>
+      {{/each}}
+    {{else}}
+      <p style="font-size:12px;color:#94a3b8">Sem dados</p>
+    {{/if}}
+  </div>
+</div>

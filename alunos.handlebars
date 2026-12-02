@@ -1,0 +1,16 @@
+<div style="padding:12px 24px">
+  <h5 style="font-weight:800;color:#1e3a5f">Alunos</h5>
+  <p style="font-size:11px;color:#64748b;margin-bottom:16px">Alunos com ocorrências registradas</p>
+  <div style="background:white;border-radius:12px;border:1px solid #e6eaf0;overflow:hidden">
+    <table style="width:100%;font-size:12px;border-collapse:collapse">
+      <thead style="background:#f8fafc;color:#64748b;font-size:10px"><tr><th style="padding:12px">ALUNO</th><th style="padding:12px">MATRÍCULA</th><th style="padding:12px">CURSO / TURMA</th><th style="padding:12px">OCORRÊNCIAS</th></tr></thead>
+      <tbody>
+        {{#each ocorrencias}}
+        <tr style="border-top:1px solid #f1f5f9"><td style="padding:12px;font-weight:700">{{aluno}}</td><td style="padding:12px">{{matricula}}</td><td style="padding:12px">{{curso}} - {{turma}}</td><td style="padding:12px"><span style="background:#1a365d;color:white;border-radius:12px;padding:3px 8px;font-size:10px">1 ocorrência</span></td></tr>
+        {{else}}
+        <tr><td colspan="4" style="padding:40px;text-align:center;color:#94a3b8">Nenhum aluno ainda. Cadastre uma ocorrência primeiro.</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>

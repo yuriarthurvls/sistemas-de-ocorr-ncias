@@ -1,0 +1,17 @@
+<div style="padding:20px;">
+  <h2 style="margin:0;">Minhas Ocorrências</h2>
+  <p style="color:#666;">Apenas as que VOCÊ cadastrou - Prof. Ana Silva</p>
+  
+  <div style="background:#ede9fe; border-left:4px solid #6f42c1; padding:15px; border-radius:8px; margin-top:20px;">
+    <b style="color:#6f42c1;">Filtro ativo:</b> Mostrando só suas ocorrências ({{ocorrencias.length}})
+  </div>
+
+  <div style="background:white; border-radius:10px; padding:20px; margin-top:20px;">
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:#f8f7ff; text-align:left;"><th style="padding:10px;">ALUNO</th><th>MATRÍCULA</th><th>STATUS</th></tr>
+      {{#each ocorrencias}}
+      <tr style="border-bottom:1px solid #eee;"><td style="padding:12px;">{{titulo}} ⭐</td><td>{{matricula}}</td><td><span style="background:#ffe8c6; padding:4px 8px; border-radius:10px;">{{status}}</span></td></tr>
+      {{/each}}
+    </table>
+  </div>
+</div>

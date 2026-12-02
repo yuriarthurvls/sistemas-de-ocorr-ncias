@@ -1,0 +1,44 @@
+<style>
+.wrap{padding:24px 30px}
+.card{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#64748b;text-align:left;padding:12px;border-bottom:1px solid #e2e8f0}
+td{padding:14px 12px;border-bottom:1px solid #f1f5f9}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.p{background:#fef3c7;color:#92400e} .a{background:#dcfce7;color:#166534} .e{background:#f1f5f9;color:#475569}
+.btn{padding:6px 10px;border-radius:6px;border:1px solid #cbd5e1;background:white;font-size:11px;cursor:pointer;text-decoration:none;color:#0f172a;display:inline-block;margin:2px}
+.btn-blue{background:#1565c0;color:white;border-color:#1565c0}
+.btn-red{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+</style>
+<div class="wrap">
+<h1 style="font-size:26px;color:#0f2f57">Listagem Geral - {{ocorrencias.length}} ocorrências</h1>
+<div class="card" style="margin-top:16px">
+<form method="GET" style="display:flex;gap:10px;margin-bottom:14px">
+<input name="q" value="{{busca}}" placeholder="🔍 Buscar por nome ou matrícula..." style="padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;width:300px">
+<button style="background:#1565c0;color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:700">Buscar</button>
+<a href="/listagem-geral" style="padding:10px 14px;border:1px solid #cbd5e1;border-radius:10px;text-decoration:none;color:#334155">Limpar</a>
+<a href="/nova-ocorrencia" style="margin-left:auto;background:#1565c0;color:white;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700">+ Nova</a>
+</form>
+
+<table>
+<tr><th>ID</th><th>ALUNO</th><th>MATRÍCULA</th><th>STATUS</th><th>AÇÕES - MOVER</th><th>EDITAR/EXCLUIR</th></tr>
+{{#each ocorrencias}}
+<tr>
+<td>#{{id}}</td>
+<td><b>{{titulo}}</b><br><small style="color:#64748b">{{desc}}</small></td>
+<td>{{matricula}}</td>
+<td><span class="badge {{#if (eq status 'Pendente')}}p{{else if (eq status 'Aprovada')}}a{{else}}e{{/if}}">{{status}}</span></td>
+<td>
+  <a class="btn" href="/mover/{{id}}/Pendente">⏳ Pendente</a>
+  <a class="btn" href="/mover/{{id}}/Aprovada">✅ Aprovada</a>
+  <a class="btn" href="/mover/{{id}}/Encerrada">📁 Encerrada</a>
+</td>
+<td>
+  <a class="btn btn-blue" href="/editar/{{id}}">✏️ Editar</a>
+  <a class="btn btn-red" href="/deletar/{{id}}" onclick="return confirm('Deletar?')">🗑️ Excluir</a>
+</td>
+</tr>
+{{/each}}
+</table>
+</div>
+</div>

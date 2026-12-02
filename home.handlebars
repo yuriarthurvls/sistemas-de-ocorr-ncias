@@ -1,0 +1,36 @@
+<style>
+.wrap{padding:24px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.top h1{font-size:32px;color:#0f2f57;font-weight:800}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:22px}
+.c{background:white;border-radius:16px;padding:18px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.c small{color:#64748b;font-size:12px;font-weight:600;letter-spacing:0.5px}
+.c b{font-size:34px;color:#0f2f57;display:block;margin-top:6px}
+.c .blue{border-left:4px solid #1565c0}
+.table-card{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.table-card h3{color:#0f2f57;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:#64748b;text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}
+td{padding:12px 10px;border-bottom:1px solid #f1f5f9}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.p{background:#fff7ed;color:#c2410c} .a{background:#f0fdf4;color:#15803d} .e{background:#f1f5f9;color:#475569}
+</style>
+<div class="wrap">
+<div class="top"><h1>Dashboard</h1><div style="display:flex;gap:10px;align-items:center"><span style="font-size:13px">25/09/2025</span><div style="width:36px;height:36px;background:#1565c0;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold">AD</div></div></div>
+
+<div class="cards">
+  <div class="c"><small>TOTAL DE OCORRÊNCIAS</small><b>12</b><small style="color:#16a34a">▲ 3 novas essa semana</small></div>
+  <div class="c"><small>PENDENTES</small><b style="color:#ea580c">4</b><small>Aguardando análise</small></div>
+  <div class="c"><small>ALUNOS ATENDIDOS</small><b>47</b><small>Últimos 30 dias</small></div>
+</div>
+
+<div class="table-card">
+<h3>📋 Ocorrências Recentes</h3>
+<table>
+<tr><th>ID</th><th>ALUNO</th><th>MATRÍCULA</th><th>STATUS</th><th>AUTOR</th></tr>
+{{#each ocorrencias}}
+<tr><td>#{{id}}</td><td><b>{{titulo}}</b></td><td>{{matricula}}</td><td><span class="badge {{#if (eq status 'Pendente')}}p{{else if (eq status 'Aprovada')}}a{{else}}e{{/if}}">{{status}}</span></td><td>{{autor}}</td></tr>
+{{/each}}
+</table>
+</div>
+</div>

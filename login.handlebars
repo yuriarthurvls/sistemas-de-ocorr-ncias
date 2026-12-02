@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Ocorrências - IF</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter', sans-serif}
+body{background:#eef3ff}
+.topo{background:#1d4b7a;height:85px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;color:white}
+.topo .logo{display:flex;align-items:center;gap:12px}
+.topo .logo b{font-size:20px;line-height:18px}
+.topo .logo span{font-size:11px;font-weight:400;opacity:.8}
+.container{max-width:1120px;margin:0 auto;padding:40px 20px;text-align:center}
+.container h1{font-size:38px;color:#0f2040}
+.container .sub{color:#42526e;margin:10px 0 35px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:14px;padding:22px;text-align:left;border:1px solid #dbe6ff;box-shadow:0 6px 18px rgba(15,32,64,.06)}
+.card-head{display:flex;gap:12px;margin-bottom:16px;align-items:center}
+.circle{width:52px;height:52px;background:#0d5fbb;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.circle svg{fill:white;width:26px;height:26px}
+.card-head h3{font-size:17px;color:#0f2040;line-height:18px}
+.card-head p{font-size:12px;color:#6b7a94}
+label{font-size:12px;font-weight:700;color:#0f2040;margin-top:12px;display:block}
+.input{width:100%;padding:10px 12px;border:1.5px solid #2f6fbe;border-radius:7px;margin-top:5px;font-size:13px}
+.btn{width:100%;margin-top:16px;background:#0d5fbb;color:white;border:none;padding:11px;border-radius:7px;font-weight:700;cursor:pointer}
+.btn:hover{background:#0a4c98}
+.footer{margin-top:45px;border-top:1px solid #d0d9ec;padding-top:14px;font-size:11px;color:#5a6b8a}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="logo"><svg width="48" height="48" viewBox="0 0 48 48" fill="white"><rect x="2" y="2" width="12" height="12"/><rect x="16" y="2" width="12" height="12"/><rect x="30" y="2" width="12" height="12"/><rect x="2" y="16" width="12" height="12"/><rect x="16" y="16" width="12" height="12"/><rect x="30" y="16" width="12" height="12"/><rect x="2" y="30" width="12" height="12"/><rect x="16" y="30" width="12" height="12"/></svg><div><b>INSTITUTO<br>FEDERAL</b><br><span>Educação • Ciência • Tecnologia</span></div></div>
+  <div style="font-size:14px">PT-BR</div>
+</div>
+
+<div class="container">
+  <h1>Sistema de Ocorrências Acadêmicas</h1>
+  <div class="sub">Escolha como deseja acessar o sistema. Selecione seu perfil para continuar com o login.</div>
+  
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6l9-4.91V17h2V9L12 3z M5 13.18v2.81C7 16 10 17 12 17s5-1 7-1.01v-2.81l-7 3.82l-7-3.82z"/></svg></div><div><h3>Alunos</h3><p>Matrícula, Curso, Série e Turma</p></div></div>
+      <label>Matrícula</label><input class="input" placeholder="Digite sua matrícula">
+      <label>Curso</label><input class="input" placeholder="Ex: Informática, Agropecuária...">
+      <label>Série e Turma</label><select class="input"><option>Selecione</option><option>1º Ano - Turma A</option><option>1º Ano - Turma B</option><option>2º Ano - Turma A</option><option>2º Ano - Turma B</option><option>3º Ano - Turma A</option><option>3º Ano - Turma B</option></select>
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Aluno</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M16 4c1.1 0 2 .9 2 2s-.9 2-2 2s-2-.9-2-2s.9-2 2-2zM8 4c1.1 0 2 .9 2 2s-.9 2-2 2s-2-.9-2-2s.9-2 2-2zM8 10c-2.21 0-4 1.79-4 4v4h8v-4c0-2.21-1.79-4-4-4zM16 10c-1.5 0-2.8.6-3.7 1.6c.8.8 1.7 2.3 1.7 4.4v4h6v-4c0-2.21-1.79-4-4-4z"/></svg></div><div><h3>Pais e Responsáveis</h3><p>Nº aluno</p></div></div>
+      <label>Nº do Aluno</label><input class="input" placeholder="Digite o número do aluno">
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Responsável</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l2 2l2-2h8c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8.17L6 18.17V16H4V4h16v12z M10 12h2v-2h2V8h-2V6h-2v2H8v2h2z"/></svg></div><div><h3>Professores</h3><p>Email, SIAPE</p></div></div>
+      <label>Email Institucional</label><input class="input" placeholder="professor@if.edu.br">
+      <label>SIAPE</label><input class="input" placeholder="Digite seu SIAPE">
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Professor</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></div><div><h3>Gestores</h3><p>SIAPE</p></div></div>
+      <label>SIAPE</label><input class="input" placeholder="Digite o SIAPE do gestor">
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Gestor</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12c5.16-1.26 9-6.45 9-12V5L12 1z"/></svg></div><div><h3>Diretores</h3><p>Acesso à Direção</p></div></div>
+      <label>SIAPE</label><input class="input" placeholder="Digite seu SIAPE">
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Diretor</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="circle"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4zm12 16H6V4h1v8l2.5-1.5L12 12l2.5-1.5L17 12V4h1v16z"/></svg></div><div><h3>Pedagogia<br>(Atendimento Estudantil)</h3><p>Atendimento Estudantil</p></div></div>
+      <label>Registro/Email</label><input class="input" placeholder="Pedagogia@if.edu.br ou Registro">
+      <button class="btn" onclick="location.href='/dashboard'">Acessar como Pedagogia</button>
+    </div>
+  </div>
+
+  <div class="footer">Precisa de ajuda? Entre em contato: <b>suporte@academico.if.edu.br</b> | Sistema de Ocorrências Acadêmicas v2.1.0 | © 2024 Instituto Federal — Todos os direitos reservados</div>
+</div>
+</body>
+</html>
